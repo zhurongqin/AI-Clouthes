@@ -1,0 +1,72 @@
+<view class="container">
+  <!-- 图片裁剪区域 -->
+  <view class="crop-container">
+    <view class="crop-wrapper">
+      <!-- 裁剪图片 -->
+      <image 
+        class="crop-image" 
+        src="{{ imageSrc }}" 
+        mode="aspectFit"
+        bindload="onImageLoad"
+      ></image>
+      
+      <!-- 裁剪框 -->
+      <view class="crop-box" 
+            style="width: {{ cropBoxWidth }}px; height: {{ cropBoxHeight }}px; top: {{ cropBoxTop }}px; left: {{ cropBoxLeft }}px;"
+            bindtouchstart="onCropBoxTouchStart"
+            bindtouchmove="onCropBoxTouchMove"
+            bindtouchend="onCropBoxTouchEnd"
+      ></view>
+    </view>
+    
+    <!-- 隐藏的canvas，用于图片裁剪 -->
+    <canvas 
+      type="2d" 
+      id="cropCanvas" 
+      style="width: {{ cropBoxWidth }}px; height: {{ cropBoxHeight }}px; position: absolute; left: -9999px; top: -9999px;"
+    ></canvas>
+  </view>
+  
+  <!-- 操作按钮区域 -->
+  <view class="operate-area">
+    <!-- 比例选择 -->
+    <view class="ratio-buttons">
+      <van-button 
+        size="small" 
+        type="{{ currentRatio === '1:1' ? 'primary' : 'default' }}"
+        bind:tap="selectRatio"
+        data-ratio="1:1"
+      >1:1</van-button>
+      <van-button 
+        size="small" 
+        type="{{ currentRatio === '4:3' ? 'primary' : 'default' }}"
+        bind:tap="selectRatio"
+        data-ratio="4:3"
+      >4:3</van-button>
+      <van-button 
+        size="small" 
+        type="{{ currentRatio === '3:4' ? 'primary' : 'default' }}"
+        bind:tap="selectRatio"
+        data-ratio="3:4"
+      >3:4</van-button>
+      <van-button 
+        size="small" 
+        type="{{ currentRatio === '16:9' ? 'primary' : 'default' }}"
+        bind:tap="selectRatio"
+        data-ratio="16:9"
+      >16:9</van-button>
+      <van-button 
+        size="small" 
+        type="{{ currentRatio === '9:16' ? 'primary' : 'default' }}"
+        bind:tap="selectRatio"
+        data-ratio="9:16"
+      >9:16</van-button>
+    </view>
+    
+    <!-- 底部操作按钮 -->
+    <view class="bottom-buttons">
+      <van-button type="default" bind:tap="onReSelect">重选</van-button>
+      <van-button type="primary" bind:tap="onConfirm">确定</van-button>
+    </view>
+  </view>
+</view>

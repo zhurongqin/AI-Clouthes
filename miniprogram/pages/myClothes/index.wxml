@@ -1,0 +1,53 @@
+<!-- 加载中状态 -->
+<view class="loading" wx:if="{{!isloading}}">
+  <van-loading type="spinner" vertical />
+  <text>加载中...</text>
+</view>
+
+<!-- 正式加载页面 -->
+<view class="container" wx:else>
+  <!-- 顶部类型 - 使用原生横向滚动实现 -->
+  <view class="custom-tabs">
+    <scroll-view 
+      scroll-x="true" 
+      class="tab-scroll"
+      scroll-with-animation="true"
+      enable-flex="true"
+    >
+      <view 
+        wx:for="{{clothesType}}" 
+        wx:key="_id"
+        class="tab-item {{ active === index ? 'active' : '' }}"
+        bind:tap="switchTab"
+        data-index="{{index}}"
+        data-title="{{item.typeName}}"
+      >
+        {{item.typeName}}
+      </view>
+    </scroll-view>
+  </view>
+  
+  <!-- 服装列表 -->
+  <view class="cloth-content">
+    <!-- 服装数量大于1时（除了添加按钮）显示网格 -->
+    <van-grid column-num="2" wx:if="{{clothList && clothList.length > 0}}">
+      <van-grid-item use-slot wx:for="{{ clothList }}"  gutter="10" wx:key="_id" bind:tap='ToClothDetail' data-clothes-id='{{item._id}}' >
+        <image
+          style="width: 250rpx; height: 250rpx; margin-bottom: 10rpx;"
+          src="{{ item._id === '0002' ? '../../images/icons/addCloth.png' : (item.imageUrls && item.imageUrls.length > 0 ? item.imageUrls[0] : 'cloud://cloud1-3gandm3x67b63e0c.636c-cloud1-3gandm3x67b63e0c-1386180115/noImage.png') }}"
+          mode="aspectFit"
+        />
+        <text class="item_clothesName">{{item.clothesName}}</text>
+      </van-grid-item>
+    </van-grid>
+    
+    <!-- 没有服装数据时显示空状态 -->
+    <view class="empty-cloth" wx:if="{{!clothList || clothList.length === 0}}">
+      <image src="../../images/icons/addCloth.png" mode="aspectFit" />
+      <text>衣服空空
+点击添加</text>
+      <van-button type="primary" bind:tap="toAddCloth">添加服装</van-button>
+    </view>
+  </view>
+</view>
+

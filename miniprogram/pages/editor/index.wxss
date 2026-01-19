@@ -1,0 +1,8 @@
+.avatar-wrapper{
+width: 300rpx;
+height: 300rpx;
+}
+.avatar{
+  width: 100%;
+  height: 100%;
+}

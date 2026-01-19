@@ -1,0 +1,71 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: #000;
+}
+
+/* 裁剪区域 */
+.crop-container {
+  flex: 1;
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.crop-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 裁剪图片 */
+.crop-image {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* 裁剪框 */
+.crop-box {
+  position: absolute;
+  border: 2px solid #fff;
+  box-shadow: 0 0 0 1000px rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 操作按钮区域 */
+.operate-area {
+  padding: 20px;
+  background-color: #fff;
+}
+
+/* 比例选择按钮 */
+.ratio-buttons {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 20px;
+}
+
+.ratio-buttons .van-button {
+  margin: 0 5px;
+}
+
+/* 底部按钮 */
+.bottom-buttons {
+  display: flex;
+  justify-content: space-between;
+}
+
+.bottom-buttons .van-button {
+  flex: 1;
+  margin: 0 10px;
+}

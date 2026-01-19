@@ -1,0 +1,15 @@
+{
+  "name": "processImageTasks",
+  "version": "1.0.0",
+  "description": "异步处理图片抠图任务",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "wx-server-sdk": "^2.0.0",
+    "axios": "^1.6.2"
+  }
+}

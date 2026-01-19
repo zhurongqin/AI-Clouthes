@@ -1,0 +1,109 @@
+<view>
+  <van-form bind:submit="onSubmit">
+    <!-- 图片上传区域 -->
+    <van-cell-group border="{{ false }}" class="upload-group">
+      <van-uploader 
+        file-list="{{ fileList }}" 
+        bind:after-read="afterRead" 
+        bind:delete="onDelete" 
+        upload-text="上传图片" 
+        preview-size="160" 
+        max-count='1' 
+        preview-image 
+        use-after-read 
+      />
+    </van-cell-group>
+    <!-- 一键抠图按钮 -->
+    <van-cell-group border="{{ false }}" wx:if="{{ fileList.length > 0 && !fileList[0].hasRemoveBg }}">
+      <van-button 
+        type="info" 
+        size="normal" 
+        block 
+        custom-style="margin-top: 20px; margin-bottom: 20px;"
+        bind:tap="removeBg"
+        data-index="0"
+      >
+        一键抠图
+      </van-button>
+    </van-cell-group>    
+    <!-- 服装信息表单 -->
+      <!-- 服装名称 -->
+       <van-field  
+          value="{{ clothesName }}"
+          placeholder="如羽绒服"
+          border="{{ false }}"
+          bind:change="onInputChange"
+          label="服装名称"
+          data-key='clothesName'
+          required
+          error-message='{{errmsg.clothesNameError}}'
+        />
+      <!-- 服装分类 -->
+      <van-cell-group class="category-cell-group" >
+          <van-field
+          value="{{ selectedCategory }}"
+          readonly
+          placeholder="选择分类"
+          border="{{ false }}"
+          is-link
+          bind:tap="openCategoryPicker"
+          label="服装分类"
+          required
+          error-message='{{errmsg.categoryError}}'
+        />
+        <van-button icon="star-o" type="primary" size="mini" bind:tap='navigateClothesType'>管理</van-button>
+      </van-cell-group>
+      <!-- 分类选择弹窗 -->
+      <van-popup show="{{ categoryShow }}" round position="bottom">
+        <van-cascader
+          wx:if="{{categoryShow}}"
+          value="{{ cascaderValue }}"
+          title="请选择分类"
+          options="{{ categoryOptions }}"
+          bind:close="categoryClose"
+          bind:finish="categoryFinish"
+        />
+      </van-popup>
+      <!-- 服装颜色 -->
+      <van-field
+        value='{{clothesColor}}'
+        border= "{{false}}"
+        label='服装颜色'
+        data-key="clothesColor"
+        bind:change="onInputChange"
+        placeholder="如黑色"
+        required
+        error-message='{{errmsg.clothesColorError}}'
+      />      
+      <!-- 适宜季节 -->
+      <van-field
+          value="{{ selectedSeason }}"
+          readonly
+          placeholder="选择适宜穿着季节"
+          border="{{ false }}"
+          is-link
+          bind:tap="openSeasonPicker"
+          label="适宜季节"
+          required
+          error-message='{{errmsg.seasonError}}'          
+        />
+        <!-- 季节选择弹窗 -->
+        <van-popup show="{{ seasonShow }}" round position="bottom">
+          <van-cascader
+            wx:if="{{seasonShow}}"
+            value="{{ seasonValue }}"
+            title="请选择分类"
+            options="{{ seasonOptions }}"
+            bind:close="seasonClose"
+            bind:finish="seasonFinish"
+          />
+      </van-popup>
+      <!-- 购买时间 -->
+      <van-cell title="购买日期" value="{{ date }}" bind:click="onDisplay"  />
+      <van-calendar show="{{ dataShow }}" bind:close="onClose" bind:confirm="onConfirm" />
+  </van-form>
+  <van-button type="primary" block bind:tap='onSubmit' wx:if="{{!isSave}}">保存</van-button>
+  <van-button type="primary" block bind:tap='onUpdate' wx:if="{{isSave}}">更新</van-button>
+  <!-- 消息确认弹窗 -->
+  <van-dialog id="van-dialog" />
+ </view>

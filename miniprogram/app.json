@@ -1,0 +1,48 @@
+{
+  "pages": [
+    "pages/home/index",
+    "pages/myClothes/index",
+    "pages/addClothes/index",
+    "pages/clothesType/index",
+    "pages/editor/index",
+    "pages/imageCrop/index"
+  ],
+  "window": {
+    "backgroundColor": "#FAF6F5",
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#FAF6F5",
+    "navigationBarTitleText": "爱穿搭",
+    "navigationBarTextStyle": "black"
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents",
+  "tabBar": {
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "color": "#6B6B6B",
+    "selectedColor": "#F4A6B2",
+    "list": [{
+      "pagePath": "pages/home/index",
+      "text": "首页",
+      "iconPath": "/images/tabBar/home_none.png",
+      "selectedIconPath": "/images/tabBar/home-on.png"
+    },{
+      "pagePath": "pages/myClothes/index",
+      "text": "我的衣厨",
+      "iconPath": "/images/tabBar/myclothes_none.png",
+      "selectedIconPath": "/images/tabBar/myclothes_on.png"
+    }]
+  },
+  "usingComponents": {
+    "van-button": "@vant/weapp/button/index",
+    "van-image": "@vant/weapp/image/index",
+    "van-icon": "@vant/weapp/icon/index",
+    "van-loading": "@vant/weapp/loading/index"
+  },
+  "requiredPrivateInfos":["getFuzzyLocation"],
+  "permission": {
+    "scope.userFuzzyLocation": {
+      "desc": "你的位置信息将用于获取天气信息"
+    }
+  }
+}

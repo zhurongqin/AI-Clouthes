@@ -1,0 +1,119 @@
+<!--pages/home/index.wxml-->
+<view class="home-container sketch-animate-fade">
+  <!-- 用户信息卡片 -->
+  <view class="user-card sketch-card">
+    <view class="user-avatar-wrapper">
+      <view class="avatar-ring">
+        <van-image
+          round
+          width="56px"
+          height="56px"
+          fit="cover"
+          src="{{userInfo.avatarUrl}}"
+          class="user-avatar"
+        />
+      </view>
+    </view>
+    <view class="user-info">
+      <view class="user-name sketch-title-md">{{userInfo.userName}}</view>
+      <view class="user-greeting sketch-text-sm">今天想穿什么呢？✨</view>
+    </view>
+    <view class="user-actions">
+      <view class="user-action-icon" bind:tap="toEditor">
+        <van-icon name="edit" size="22px" />
+      </view>
+      <view class="user-action-icon" bind:tap="toMyClothes">
+        <image src="/images/tabBar/myclothes_none.png" class="closet-icon" />
+      </view>
+    </view>
+  </view>
+
+  <!-- 天气信息卡片 -->
+  <view class="weather-card sketch-card">
+    <view class="weather-content">
+      <view class="weather-visual">
+        <van-image
+          width="56px"
+          height="56px"
+          src="{{weatherData.weather_path}}"
+          class="weather-icon-img"
+        />
+        <view class="temperature">{{weatherData.temperature}}℃</view>
+      </view>
+      <view class="weather-details">
+        <view class="detail-item">
+          <text class="detail-label">天气</text>
+          <text class="detail-value">{{weatherData.weather}}</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">风力</text>
+          <text class="detail-value">{{weatherData.windpower}}级</text>
+        </view>
+        <view class="detail-item">
+          <text class="detail-label">湿度</text>
+          <text class="detail-value">{{weatherData.humidity}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="weather-footer">
+      <text class="location-label">今日天气</text>
+      <view class="location-info">
+        <van-icon name="location-o" size="14px" />
+        <text>{{weatherData.cityName}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- AI推荐卡片 -->
+  <view class="ai-card sketch-card">
+    <view class="ai-header">
+      <view class="ai-title sketch-title-md">
+        <text class="ai-icon">🤖</text>
+        <text>AI穿搭推荐</text>
+      </view>
+      <view class="refresh-btn sketch-text-sm" bind:tap="refreshRecommendations">
+        <van-icon name="replay" size="14px" />
+        <text>换一批</text>
+      </view>
+    </view>
+
+    <view class="ai-content">
+      <!-- 推荐搭配示例 -->
+      <view class="outfit-item sketch-border" wx:for="{{recommendations}}" wx:key="id">
+        <view class="outfit-image-wrapper">
+          <van-image
+            width="100%"
+            height="150px"
+            fit="cover"
+            src="{{item.image}}"
+            class="outfit-image"
+          />
+          <view class="outfit-badge sketch-text-sm">{{item.tag}}</view>
+        </view>
+        <view class="outfit-info">
+          <view class="outfit-name sketch-title-sm">{{item.name}}</view>
+          <view class="outfit-desc sketch-text-sm">{{item.description}}</view>
+          <view class="outfit-tags">
+            <text class="outfit-tag" wx:for="{{item.tags}}" wx:key="*this" wx:for-item="tag">
+              {{tag}}
+            </text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="ai-footer sketch-text-sm">
+      <text>💡 基于今日天气智能推荐</text>
+    </view>
+  </view>
+
+  <!-- 悬浮添加按钮 -->
+  <view class="floating-add-btn" bind:tap="toAddClothes">
+    <van-icon name="plus" size="24px" color="#FFFFFF" />
+  </view>
+
+  <!-- 底部提示 -->
+  <view class="footer-hint sketch-text-sm">
+    <text>~ 爱穿搭，让每一天都充满美好 ~</text>
+  </view>
+</view>

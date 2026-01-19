@@ -1,0 +1,78 @@
+.loading {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+  color: var(--color-text-secondary);
+}
+
+.loading text {
+  margin-top: 10rpx;
+  font-size: 28rpx;
+  color: var(--color-text-secondary);
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  height: 50vh;
+  color: var(--color-text-hint);
+  font-size: 32rpx;
+  text-align: center;
+  padding: 0 40rpx;
+}
+
+.empty text {
+  margin-bottom: 20rpx;
+  line-height: 1.5;
+}
+
+.button-group {
+  padding: 20rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.field-buttons {
+  display: flex;
+  align-items: center;
+}
+
+/* 按钮样式统一 */
+.van-button {
+  border-radius: 8px !important;
+  transition: all 0.2s ease !important;
+}
+
+.van-button:active {
+  transform: scale(0.95);
+}
+
+.hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-warning);
+  font-size: 28rpx;
+  margin-top: 10rpx;
+}
+
+.hint text {
+  margin-left: 8rpx;
+}
+
+/* 输入框样式统一 */
+.van-field {
+  background-color: var(--color-bg-card) !important;
+}
+
+.van-field__control {
+  color: #000000 !important;
+}
+
+.van-field__placeholder {
+  color: #999999 !important;
+}

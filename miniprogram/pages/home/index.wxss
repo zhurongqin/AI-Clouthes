@@ -1,0 +1,462 @@
+/* ========================================
+   首页样式 - 线条手绘风格
+   Home Page Styles
+   ======================================== */
+
+.home-container {
+  min-height: 100vh;
+  padding: 8px 0;
+  padding-bottom: 100px;
+}
+
+/* ==================== 统一点击效果 ==================== */
+.clickable {
+  transition: transform 0.2s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.2s ease;
+}
+
+.clickable:active {
+  transform: scale(1.05);
+  opacity: 0.8;
+}
+
+/* ==================== 用户信息卡片 ==================== */
+.user-card {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAF6F5 100%);
+}
+
+.user-avatar-wrapper {
+  position: relative;
+  margin-right: 12px;
+}
+
+.avatar-ring {
+  padding: 2px;
+  border: 1px dashed var(--color-border);
+  border-radius: 50%;
+  animation: sketchPulse 3s ease-in-out infinite;
+}
+
+.user-avatar {
+  display: block;
+  border: 2px solid var(--color-bg-card);
+}
+
+.user-info {
+  flex: 1;
+}
+
+.user-name {
+  font-size: 15px;
+  margin-bottom: 2px;
+  color: var(--color-text-primary);
+}
+
+.user-greeting {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+}
+
+.user-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 30px;
+}
+
+.user-action-icon {
+  color: #000000;
+  opacity: 0.7;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  transform: scale(1);
+}
+
+.user-action-icon:active {
+  opacity: 0.7;
+  color: #000000;
+  transform: scale(1.1);
+  transition-duration: 0.1s;
+}
+
+.closet-icon {
+  width: 22px;
+  height: 22px;
+  opacity: 0.7;
+  filter: brightness(0);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: block;
+  transform: scale(1);
+}
+
+.user-action-icon:active .closet-icon {
+  opacity: 1;
+  filter: brightness(0);
+  transform: scale(0.9);
+  transition-duration: 0.1s;
+}
+
+/* ==================== 天气信息卡片 ==================== */
+.weather-card {
+  padding: 6px 12px;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAF6F5 100%);
+}
+
+.weather-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.weather-visual {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.weather-icon-img {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+
+.temperature {
+  font-size: 28px;
+  font-weight: 600;
+  color: #F4A6B2;
+}
+
+.weather-details {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: nowrap;
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  gap: 8px;
+}
+
+.detail-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 10px;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  text-align: center;
+}
+
+.detail-label {
+  color: var(--color-text-secondary);
+  font-size: 10px;
+  line-height: 1.2;
+}
+
+.detail-value {
+  color: #F4A6B2;
+  font-weight: 500;
+  font-size: 11px;
+  line-height: 1.2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+.weather-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 4px;
+  border-top: 1px dashed var(--color-border-light);
+}
+
+.location-label {
+  font-size: 11px;
+  color: var(--color-text-hint);
+}
+
+.location-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-text-secondary);
+  font-size: 11px;
+}
+
+
+
+.weather-divider {
+  margin-top: 8px;
+}
+
+/* ==================== AI推荐卡片 ==================== */
+.ai-card {
+  padding: 12px;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAF6F5 100%);
+}
+
+.ai-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.ai-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-icon {
+  font-size: 22px;
+}
+
+.refresh-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #F4A6B2;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(244, 166, 178, 0.1);
+  transition: background 0.3s ease;
+}
+
+.refresh-btn:active {
+  background: rgba(244, 166, 178, 0.2);
+}
+
+.ai-content {
+  margin-bottom: 12px;
+}
+
+.outfit-item {
+  margin-bottom: 24px;
+  padding: 16px;
+  background: var(--color-bg-card);
+  transition: transform 0.3s ease;
+  display: flex;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  box-shadow: 0 2px 8px rgba(244, 166, 178, 0.15);
+  border-radius: 8px;
+}
+
+.outfit-item:active {
+  transform: translateY(2px);
+}
+
+.outfit-image-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  flex: 3;
+  flex-shrink: 0;
+}
+
+.outfit-image {
+  display: block;
+  transition: transform 0.3s ease;
+}
+
+.outfit-item:active .outfit-image {
+  transform: scale(1.02);
+}
+
+.outfit-badge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  padding: 4px 12px;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+  font-size: 11px;
+  color: #F4A6B2;
+}
+
+.outfit-info {
+  flex: 1;
+  padding-left: 12px;
+}
+
+.outfit-name {
+  font-size: 16px;
+  margin-bottom: 4px;
+  color: var(--color-text-primary);
+}
+
+.outfit-desc {
+  color: var(--color-text-secondary);
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.outfit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.outfit-tag {
+  padding: 4px 10px;
+  background: rgba(244, 166, 178, 0.1);
+  border-radius: 12px;
+  font-size: 11px;
+  color: var(--color-text-secondary);
+}
+
+.ai-footer {
+  text-align: center;
+  color: var(--color-text-hint);
+  padding: 12px;
+  background: rgba(244, 166, 178, 0.05);
+  border-radius: 8px;
+  border: 1px dashed var(--color-border-light);
+}
+
+/* ==================== 快捷功能入口 ==================== */
+.quick-actions {
+  display: flex;
+  justify-content: space-around;
+  padding: 12px;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #FFFFFF 0%, #FAF6F5 100%);
+}
+
+.action-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  min-width: 80px;
+}
+
+.action-item:active {
+  transform: scale(0.95);
+  background: rgba(244, 166, 178, 0.1);
+}
+
+.action-icon {
+  width: 48px;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(244, 166, 178, 0.15);
+  border-radius: 50%;
+  color: #F4A6B2;
+  transition: all 0.3s ease;
+}
+
+.action-item:active .action-icon {
+  background: #F4A6B2;
+  color: #fff;
+  border-color: #F4A6B2;
+}
+
+.action-label {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+/* ==================== 悬浮添加按钮 ==================== */
+.floating-add-btn {
+  position: fixed;
+  right: 20px;
+  bottom: 100px;
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #F4A6B2 0%, #E895A2 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(244, 166, 178, 0.3);
+  z-index: 100;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  animation: floatingPulse 3s ease-in-out infinite;
+}
+
+.floating-add-btn:active {
+  transform: scale(1.1) rotate(45deg);
+  box-shadow: 0 6px 20px rgba(244, 166, 178, 0.4);
+  transition-duration: 0.1s;
+  animation: none;
+}
+
+@keyframes floatingPulse {
+  0%, 100% {
+    box-shadow: 0 4px 12px rgba(244, 166, 178, 0.3);
+  }
+  50% {
+    box-shadow: 0 6px 18px rgba(244, 166, 178, 0.4);
+  }
+}
+
+/* ==================== 底部提示 ==================== */
+.footer-hint {
+  text-align: center;
+  padding: 20px;
+  color: var(--color-text-hint);
+  font-style: italic;
+}
+
+/* ==================== 响应式适配 ==================== */
+@media (max-width: 375px) {
+  .user-name {
+    font-size: 14px;
+  }
+
+  .temperature {
+    font-size: 28px;
+  }
+
+  .detail-item {
+    min-width: 0;
+  }
+
+  .outfit-item {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .outfit-image-wrapper {
+    flex: 2;
+    margin-bottom: 0;
+  }
+
+  .outfit-info {
+    flex: 1;
+    padding-left: 8px;
+  }
+}
+
+/* ==================== 动画效果 ==================== */
+@keyframes sketchPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}

@@ -1,0 +1,9 @@
+{
+  
+  "runtime": "Nodejs16.13", // 运行时版本必须与云函数保持一致（需与云函数一致，支持Nodejs12/14/16/18）
+  "name": "common-deps-layer", // 层名称（自定义，便于识别）
+  "description": "共享依赖层:axios、moment", // 描述（可选）
+  "dependencies": {
+    "include": ["node_modules"] // 指定要打包的依赖目录（固定写node_modules）
+  }
+}

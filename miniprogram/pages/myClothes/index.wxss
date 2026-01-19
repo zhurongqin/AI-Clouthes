@@ -1,0 +1,55 @@
+.addCloth{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+}
+.addCloth image {
+  height: 100px;
+  width: 100px;
+}
+.addCloth text {
+  font-size: 20px;
+}
+.item_clothesName{
+  font-size: 30rpx;
+  margin-top: 20rpx;
+}
+
+/* 自定义标签栏样式 */
+.custom-tabs {
+  border-bottom: 1px solid #eee;
+}
+
+.tab-scroll {
+  display: flex;
+  height: 88rpx;
+  line-height: 88rpx;
+}
+
+.tab-item {
+  flex-shrink: 0;
+  padding: 0 30rpx;
+  font-size: 28rpx;
+  color: #666;
+  position: relative;
+  transition: all 0.3s;
+}
+
+.tab-item.active {
+  color: #F4A6B2;
+  font-weight: bold;
+}
+
+/* 激活状态下划线 */
+.tab-item.active::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40rpx;
+  height: 4rpx;
+  background-color: #F4A6B2;
+  border-radius: 2rpx;
+}

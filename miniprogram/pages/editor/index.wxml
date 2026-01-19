@@ -1,0 +1,11 @@
+
+
+<form bindsubmit="handleSubmit" >
+<!-- 头像修改 -->
+  <button class="avatar-wrapper" open-type="chooseAvatar" bind:chooseavatar="onChooseAvatar">
+    <image class="avatar" src="{{avatarUrl}}" mode='aspectFit'></image>
+  </button> 
+<!-- 名称修改 -->
+<input type="nickname" bind:input='handleNikeName' class="weui-input" placeholder="请输入/选择微信昵称" value="{{nickname}}"/>
+  <button form-type="submit" type="primary" style="margin-top: 10px" name='nickname'>保存</button>
+</form>

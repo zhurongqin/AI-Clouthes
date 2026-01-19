@@ -1,0 +1,290 @@
+/* ========================================
+   爱穿搭 - 线条手绘风格主题配置
+   Sketch Style Theme Configuration
+   ======================================== */
+
+/* ==================== 颜色系统 ==================== */
+:root {
+  /* 主色调 - 柔和的粉色系 (60%) */
+  --color-primary: #F4A6B2;        /* 主色：柔和的粉色 */
+  --color-primary-light: #F8D4DC;  /* 浅主色 */
+  --color-primary-dark: #D48A96;   /* 深主色 */
+
+  /* 辅助色 - 粉色系辅助色 (30%) */
+  --color-accent: #FADBD8;         /* 强调色：浅桃粉色 */
+  --color-accent-light: #FDE6E4;   /* 浅强调色 */
+  --color-accent-dark: #E8B8B0;    /* 深强调色 */
+
+  /* 背景色系 */
+  --color-bg-page: #FAF6F5;        /* 页面背景：淡粉白 */
+  --color-bg-card: #FFFFFF;        /* 卡片背景：纯白 */
+  --color-bg-section: #F8F4F3;     /* 区块背景：浅粉灰 */
+
+  /* 文本色系 */
+  --color-text-primary: #3D3D3D;   /* 主文本：深灰 */
+  --color-text-secondary: #6B6B6B; /* 次要文本 */
+  --color-text-hint: #A0A0A0;      /* 提示文本 */
+
+  /* 线条色系 */
+  --color-border: #E8D4D0;         /* 边框：粉灰 */
+  --color-border-light: #F4E8E4;  /* 浅边框 */
+  --color-border-dark: #D8C0B8;    /* 深边框 */
+
+  /* 功能色 */
+  --color-success: #7FA382;        /* 成功：柔和绿 */
+  --color-warning: #E8B86A;        /* 警告：柔和橙 */
+  --color-error: #E8A5A5;          /* 错误：柔和红 */
+  --color-info: #F4A6B2;           /* 信息：粉色 */
+}
+
+/* ==================== 线条手绘风格 ==================== */
+.sketch-border {
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  position: relative;
+}
+
+.sketch-border::before {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  border: 1px dashed var(--color-border-light);
+  border-radius: 10px;
+  pointer-events: none;
+}
+
+.sketch-card {
+  background: var(--color-bg-card);
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  box-shadow: 1px 1px 4px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s ease;
+}
+
+.sketch-card:active {
+  transform: translateY(1px);
+  box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+/* ==================== 手绘风格按钮 ==================== */
+.sketch-btn {
+  border: 2px solid var(--color-primary);
+  background: transparent;
+  color: var(--color-primary);
+  border-radius: 8px;
+  font-size: 14px;
+  padding: 8px 20px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.sketch-btn::after {
+  content: '';
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  right: 3px;
+  bottom: 3px;
+  border: 1px solid var(--color-primary-light);
+  border-radius: 5px;
+  pointer-events: none;
+}
+
+.sketch-btn-primary {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.sketch-btn:active {
+  transform: scale(0.96);
+}
+
+/* ==================== 手绘风格图标 ==================== */
+.sketch-icon {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  stroke: var(--color-primary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+
+/* ==================== 手绘风格输入框 ==================== */
+.sketch-input {
+  border: 2px solid var(--color-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 14px;
+  color: var(--color-text-primary);
+  background: var(--color-bg-card);
+  transition: all 0.3s ease;
+}
+
+.sketch-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(143, 163, 173, 0.1);
+}
+
+/* ==================== 手绘风格装饰元素 ==================== */
+.sketch-doodle {
+  position: relative;
+}
+
+.sketch-doodle::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  opacity: 0.3;
+}
+
+/* 手绘风格虚线装饰 */
+.sketch-dashed-line {
+  height: 2px;
+  background: repeating-linear-gradient(
+    to right,
+    var(--color-border) 0px,
+    var(--color-border) 8px,
+    transparent 8px,
+    transparent 16px
+  );
+}
+
+/* 手绘风格圆点装饰 */
+.sketch-dot-pattern {
+  background-image: radial-gradient(var(--color-border) 1px, transparent 1px);
+  background-size: 12px 12px;
+}
+
+/* ==================== 字体排版 ==================== */
+.sketch-title-lg {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: 0.5px;
+}
+
+.sketch-title-md {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  letter-spacing: 0.3px;
+}
+
+.sketch-title-sm {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  letter-spacing: 0.2px;
+}
+
+.sketch-text {
+  font-size: 14px;
+  color: var(--color-text-secondary);
+  line-height: 1.6;
+}
+
+.sketch-text-sm {
+  font-size: 12px;
+  color: var(--color-text-hint);
+  line-height: 1.5;
+}
+
+/* ==================== 间距系统 ==================== */
+.sketch-spacing-xs { margin: 4px; }
+.sketch-spacing-sm { margin: 8px; }
+.sketch-spacing-md { margin: 16px; }
+.sketch-spacing-lg { margin: 24px; }
+.sketch-spacing-xl { margin: 32px; }
+
+.sketch-padding-xs { padding: 8px; }
+.sketch-padding-sm { padding: 12px; }
+.sketch-padding-md { padding: 16px; }
+.sketch-padding-lg { padding: 24px; }
+
+/* ==================== 动画效果 ==================== */
+@keyframes sketchFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sketchPulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.sketch-animate-fade {
+  animation: sketchFadeIn 0.5s ease-out;
+}
+
+.sketch-animate-pulse {
+  animation: sketchPulse 2s ease-in-out infinite;
+}
+
+/* ==================== Vant 组件样式覆盖 ==================== */
+/* 覆盖 Vant Button 样式 */
+.van-button--primary.sketch-btn-primary {
+  background: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+  border-radius: 8px !important;
+}
+
+.van-button--plain.sketch-btn {
+  background: transparent !important;
+  border-color: var(--color-primary) !important;
+  color: var(--color-primary) !important;
+  border-radius: 8px !important;
+}
+
+/* 覆盖 Vant Field 样式 */
+.van-field__control {
+  color: var(--color-text-primary) !important;
+}
+
+.van-cell {
+  background-color: var(--color-bg-card) !important;
+}
+
+.van-cell::after {
+  border-bottom: 1px dashed var(--color-border-light) !important;
+}
+
+/* 覆盖 Vant Popup 样式 */
+.van-popup {
+  border-radius: 16px 16px 0 0 !important;
+  border-top: 2px solid var(--color-border) !important;
+}
+
+/* 覆盖 Vant Tab 样式 */
+.van-tabs__line {
+  background-color: var(--color-primary) !important;
+  height: 3px !important;
+  border-radius: 2px !important;
+}
+
+.van-tab--active {
+  color: var(--color-primary) !important;
+  font-weight: 600 !important;
+}
+
+/* 覆盖 Vant Icon 样式 */
+.van-icon {
+  color: var(--color-primary) !important;
+}

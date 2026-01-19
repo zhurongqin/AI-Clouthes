@@ -1,0 +1,13 @@
+{
+  "runtime":"Nodejs16.13",//与公共层保持一致
+  "layers":[
+    {
+      "name":"common-deps-layer",
+      "version":"$LATEST"
+    }
+  ],
+  "permissions": {
+    "openapi": [
+    ]
+  }
+}

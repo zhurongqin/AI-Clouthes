@@ -1,0 +1,35 @@
+/* pages/addClothes/index.wxss */
+.category-cell-group{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.upload-group{
+  display: flex;
+  justify-content: center;
+}
+
+/* 暂时移除所有上传相关自定义样式，确保图片显示 */
+/* 稍后将逐步添加必要的样式 */
+
+
+/* 上传区域样式 */
+.upload-group {
+  padding: 10px;
+  box-sizing: border-box;
+}
+
+/* 任务状态样式 */
+.task-status-container {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  background-color: #f7f8fa;
+  border-radius: 4px;
+  margin-top: 10px;
+}
+
+.task-status-text {
+  font-size: 14px;
+  color: #666;
+}
